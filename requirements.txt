@@ -1,0 +1,4 @@
+requests>=2.31
+pypdf>=5.0
+beautifulsoup4>=4.12
+numpy>=1.26

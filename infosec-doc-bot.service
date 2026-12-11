@@ -1,0 +1,19 @@
+[Unit]
+Description=VK Teams Infosec RAG Copilot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/vk-teams-infosec-rag-bot
+ExecStart=/usr/bin/python3 /opt/vk-teams-infosec-rag-bot/bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Secrets: VK_TEAMS_TOKEN, INFOSEC_AI_KEY, INFOSEC_ADMIN_IDS, ...
+EnvironmentFile=-/etc/vk-teams-infosec-rag-bot.env
+
+[Install]
+WantedBy=multi-user.target
